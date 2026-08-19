@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fantasticart – Sminkmester Budapesten</title>
+<meta name="description" content="Fantasticart – prémium sminkmester Budapesten, a XIV. kerületben. Alkalmi, esküvői és portrésmink, elegáns kivitelezésben.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%233E322B'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='58' fill='%23E3C9B6' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream:#FBF6F0;
+    --beige:#F1E4D6;
+    --nude:#E3C9B6;
+    --rose:#B9836C;
+    --rose-deep:#9C6B57;
+    --taupe-dark:#3E322B;
+    --text:#5C4C42;
+    --gold:#AD8A55;
+    --white:#FFFFFF;
+    --line:rgba(62,50,43,0.12);
+    --shadow: 0 20px 50px rgba(62,50,43,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Jost',sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Bodoni Moda', serif;
+    color:var(--taupe-dark);
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 clamp(20px,5vw,60px);
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    font-size:0.72rem;
+    color:var(--rose-deep);
+    font-weight:500;
+    display:inline-block;
+    margin-bottom:14px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 36px;
+    border-radius:2px;
+    font-family:'Jost',sans-serif;
+    font-size:0.95rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:all .45s cubic-bezier(.2,.7,.2,1);
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--rose);
+    color:var(--white);
+    box-shadow:0 12px 30px rgba(157,107,87,0.35);
+  }
+  .btn-primary:hover{background:var(--rose-deep);transform:translateY(-2px);box-shadow:0 16px 36px rgba(157,107,87,0.45);}
+  .btn-outline{
+    background:transparent;
+    border-color:rgba(255,255,255,0.7);
+    color:var(--white);
+  }
+  .btn-outline:hover{background:rgba(255,255,255,0.14);transform:translateY(-2px);}
+  .btn-outline-dark{
+    background:transparent;
+    border-color:var(--rose);
+    color:var(--rose-deep);
+  }
+  .btn-outline-dark:hover{background:var(--rose);color:var(--white);transform:translateY(-2px);}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  .reveal-delay1.in-view{transition-delay:.12s;}
+  .reveal-delay2.in-view{transition-delay:.24s;}
+  .reveal-delay3.in-view{transition-delay:.36s;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;width:100%;
+    z-index:100;
+    padding:22px 0;
+    transition:background .4s ease, padding .4s ease, box-shadow .4s ease;
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between;}
+  .logo{
+    font-family:'Bodoni Moda',serif;
+    font-size:1.5rem;
+    color:var(--white);
+    letter-spacing:0.04em;
+    transition:color .4s ease;
+  }
+  nav.main-nav{display:flex;gap:38px;}
+  nav.main-nav a{
+    color:var(--white);
+    font-size:0.86rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    position:relative;
+    padding-bottom:4px;
+    transition:color .4s ease;
+  }
+  nav.main-nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:currentColor;
+    transition:width .35s ease;
+  }
+  nav.main-nav a:hover::after{width:100%;}
+  .header-phone{
+    display:flex;align-items:center;gap:8px;
+    color:var(--white);font-size:0.9rem;letter-spacing:0.03em;
+    transition:color .4s ease;
+  }
+  .nav-right{display:flex;align-items:center;gap:34px;}
+  header.scrolled{
+    background:rgba(251,246,240,0.94);
+    backdrop-filter:blur(10px);
+    box-shadow:0 8px 30px rgba(62,50,43,0.08);
+    padding:14px 0;
+  }
+  header.scrolled .logo,
+  header.scrolled nav.main-nav a,
+  header.scrolled .header-phone{color:var(--taupe-dark);}
+
+  .burger{
+    display:none;
+    width:26px;height:20px;position:relative;cursor:pointer;
+    background:none;border:none;z-index:200;
+  }
+  .burger span{
+    position:absolute;left:0;width:100%;height:1px;background:var(--white);
+    transition:all .35s ease;
+  }
+  header.scrolled .burger span{background:var(--taupe-dark);}
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:9px;}
+  .burger span:nth-child(3){top:18px;}
+  .burger.open span{background:var(--taupe-dark);}
+  .burger.open span:nth-child(1){top:9px;transform:rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){top:9px;transform:rotate(-45deg);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100svh;
+    min-height:560px;
+    display:flex;
+    align-items:flex-end;
+    color:var(--white);
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background-image:url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1800&auto=format&fit=crop');
+    background-size:cover;background-position:center 30%;
+    transform:scale(1.08);
+    animation:heroZoom 16s ease-out forwards;
+  }
+  @keyframes heroZoom{to{transform:scale(1);}}
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(35,26,21,0.25) 0%, rgba(35,26,21,0.15) 40%, rgba(30,22,18,0.78) 100%);
+  }
+  .hero-content{
+    position:relative;z-index:2;
+    padding-bottom:clamp(60px,9vw,110px);
+    max-width:760px;
+  }
+  .hero-content .eyebrow{color:var(--nude);}
+  .hero-content h1{
+    font-size:clamp(2.4rem,6vw,4.4rem);
+    line-height:1.08;
+    margin-bottom:22px;
+    text-wrap:balance;
+  }
+  .hero-content p{
+    font-size:1.05rem;
+    max-width:480px;
+    color:rgba(255,255,255,0.86);
+    margin-bottom:36px;
+    font-weight:300;
+  }
+  .hero-scroll{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    z-index:2;color:rgba(255,255,255,0.75);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;
+  }
+  .hero-scroll .line{width:1px;height:36px;background:rgba(255,255,255,0.5);animation:scrollLine 2s infinite;}
+  @keyframes scrollLine{
+    0%{transform:scaleY(0);transform-origin:top;}
+    50%{transform:scaleY(1);transform-origin:top;}
+    50.1%{transform-origin:bottom;}
+    100%{transform:scaleY(0);transform-origin:bottom;}
+  }
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:clamp(70px,10vw,130px) 0;}
+  .section-head{max-width:640px;margin-bottom:60px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--white);}
+  .about .container{display:grid;grid-template-columns:0.85fr 1fr;gap:clamp(30px,6vw,90px);align-items:center;}
+  .about-img-wrap{position:relative;}
+  .about-img-wrap img{width:100%;height:560px;object-fit:cover;border-radius:2px;}
+  .about-img-frame{
+    position:absolute;top:24px;left:24px;right:-24px;bottom:-24px;
+    border:1px solid var(--rose);
+    z-index:-1;
+  }
+  .about-text .stat-row{
+    display:flex;gap:40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--line);
+  }
+  .about-text .stat{}
+  .about-text .stat strong{
+    display:block;font-family:'Bodoni Moda',serif;font-size:2.1rem;color:var(--rose-deep);
+  }
+  .about-text .stat span{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text);}
+  .about-text p{max-width:480px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--beige);position:relative;}
+  .service-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--beige);
+    padding:44px 32px;
+    transition:background .4s ease, transform .4s ease;
+  }
+  .service-card:hover{background:var(--cream);transform:translateY(-6px);}
+  .service-icon{margin-bottom:26px;color:var(--rose-deep);}
+  .service-card h3{font-size:1.28rem;margin-bottom:12px;}
+  .service-card p{font-size:0.92rem;color:var(--text);}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--cream);}
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:190px;
+    gap:14px;
+  }
+  .gallery-item{
+    position:relative;overflow:hidden;border-radius:2px;cursor:pointer;
+  }
+  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  .gallery-item:nth-child(4){grid-row:span 2;}
+  .gallery-item:nth-child(7){grid-column:span 2;}
+  .gallery-item img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .gallery-item:hover img{transform:scale(1.08);}
+  .gallery-item::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(35,26,21,0.55));
+    opacity:0;transition:opacity .4s ease;
+  }
+  .gallery-item:hover::after{opacity:1;}
+  .gallery-item .g-plus{
+    position:absolute;right:16px;bottom:14px;color:var(--white);
+    font-size:1.4rem;font-family:'Bodoni Moda',serif;
+    opacity:0;transform:translateY(8px);transition:all .4s ease;
+  }
+  .gallery-item:hover .g-plus{opacity:1;transform:translateY(0);}
+
+  .lightbox{
+    position:fixed;inset:0;background:rgba(20,15,12,0.92);
+    display:flex;align-items:center;justify-content:center;
+    z-index:1000;opacity:0;pointer-events:none;transition:opacity .35s ease;
+    padding:30px;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox img{max-width:min(900px,90vw);max-height:85vh;object-fit:contain;border-radius:2px;}
+  .lightbox-close{
+    position:absolute;top:26px;right:32px;color:var(--white);
+    font-size:2rem;font-weight:300;cursor:pointer;line-height:1;
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--taupe-dark);color:var(--beige);text-align:center;}
+  .reviews .google{
+    font-family:'Jost',sans-serif;font-weight:500;font-size:1.1rem;letter-spacing:0.02em;
+    margin-bottom:18px;display:inline-flex;align-items:center;gap:10px;
+  }
+  .reviews .rating-number{
+    font-family:'Bodoni Moda',serif;font-size:clamp(3.4rem,8vw,5.6rem);color:var(--white);line-height:1;
+  }
+  .stars{display:flex;gap:8px;justify-content:center;margin:22px 0 18px;}
+  .stars svg{width:26px;height:26px;fill:var(--gold);}
+  .reviews .rating-sub{
+    text-transform:uppercase;letter-spacing:0.18em;font-size:0.78rem;color:rgba(241,228,214,0.8);
+  }
+  .reviews .rating-count{font-size:1rem;margin-top:6px;color:rgba(241,228,214,0.9);}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--white);}
+  .contact .container{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);}
+  .contact-info h2{margin-bottom:20px;}
+  .contact-line{
+    display:flex;gap:16px;align-items:flex-start;margin-bottom:26px;
+  }
+  .contact-line .ic{color:var(--rose-deep);flex-shrink:0;margin-top:3px;}
+  .contact-line strong{display:block;color:var(--taupe-dark);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;}
+  .contact-btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:36px;}
+  .map-wrap{
+    position:relative;border-radius:2px;overflow:hidden;box-shadow:var(--shadow);
+    min-height:360px;border:1px solid var(--line);
+  }
+  .map-wrap iframe{width:100%;height:100%;min-height:360px;border:0;display:block;filter:saturate(0.85) contrast(1.02);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--taupe-dark);color:rgba(241,228,214,0.75);padding:56px 0 28px;}
+  footer .container{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;}
+  footer .logo{color:var(--beige);font-size:1.3rem;}
+  footer .foot-links{display:flex;gap:30px;font-size:0.85rem;flex-wrap:wrap;justify-content:center;}
+  footer .foot-links a{transition:color .3s ease;}
+  footer .foot-links a:hover{color:var(--nude);}
+  footer .foot-bottom{
+    font-size:0.75rem;color:rgba(241,228,214,0.45);
+    margin-top:14px;padding-top:22px;border-top:1px solid rgba(241,228,214,0.12);width:100%;
+    display:flex;flex-direction:column;gap:6px;align-items:center;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .about .container{grid-template-columns:1fr;}
+    .about-img-wrap img{height:420px;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .contact .container{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:150px;}
+    .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+  }
+  @media (max-width:760px){
+    nav.main-nav,.header-phone{display:none;}
+    .burger{display:block;}
+    .nav-right{gap:0;}
+    .mobile-menu{
+      position:fixed;inset:0;background:var(--cream);z-index:150;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+      transform:translateY(-100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .mobile-menu.open{transform:translateY(0);}
+    .mobile-menu a{font-family:'Bodoni Moda',serif;font-size:1.6rem;color:var(--taupe-dark);}
+    .mobile-menu .m-phone{
+      margin-top:10px;font-family:'Jost',sans-serif;font-size:0.95rem;color:var(--rose-deep);
+      letter-spacing:0.04em;
+    }
+    .service-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;}
+    .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1;}
+    .gallery-item:nth-child(4){grid-row:span 1;}
+    .gallery-item:nth-child(7){grid-column:span 1;}
+    .hero-content{max-width:100%;}
+    .hero-content p{max-width:100%;}
+    .about-img-frame{display:none;}
+    .contact-btns .btn{flex:1;justify-content:center;}
+  }
+  @media (max-width:420px){
+    .btn{padding:14px 22px;font-size:0.85rem;}
+    .stars svg{width:20px;height:20px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <a href="#top" class="logo">Fantasticart</a>
+    <div class="nav-right">
+      <nav class="main-nav">
+        <a href="#rolam">Rólam</a>
+        <a href="#szolgaltatasok">Szolgáltatások</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#ertekelesek">Értékelések</a>
+        <a href="#kapcsolat">Kapcsolat</a>
+      </nav>
+      <a href="tel:+36202264727" class="header-phone">+36 20 226 4727</a>
+      <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#rolam">Rólam</a>
+  <a href="#szolgaltatasok">Szolgáltatások</a>
+  <a href="#galeria">Galéria</a>
+  <a href="#ertekelesek">Értékelések</a>
+  <a href="#kapcsolat">Kapcsolat</a>
+  <a href="tel:+36202264727" class="m-phone">+36 20 226 4727</a>
+</div>
+
+<div id="top"></div>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">Budapest · Sminkmester</span>
+    <h1>Fantasticart — Sminkmester Budapesten</h1>
+    <p>Természetes ragyogás, precíz technika és személyre szabott figyelem minden alkalomra.</p>
+    <a href="#kapcsolat" class="btn btn-primary">Időpontot kérek</a>
+  </div>
+  <div class="hero-scroll"><span class="line"></span>Görgess</div>
+</section>
+
+<section class="about" id="rolam">
+  <div class="container">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-frame"></div>
+      <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?q=80&w=1000&auto=format&fit=crop" alt="Fantasticart sminkmester" loading="lazy">
+    </div>
+    <div class="about-text reveal reveal-delay1">
+      <span class="eyebrow">Rólam</span>
+      <h2>Smink, ami rólad szól</h2>
+      <p>A Fantasticart mögött az a meggyőződés áll, hogy a jó smink nem elrejt, hanem kiemel. Minden alkalomhoz — legyen szó egy fontos eseményről, fotózásról vagy egy különleges napról — igény szerint, körültekintően, a bőr és az arcvonások sajátosságait figyelembe véve dolgozom, budapesti stúdiómban.</p>
+      <div class="stat-row">
+        <div class="stat"><strong>5.0</strong><span>Google értékelés</span></div>
+        <div class="stat"><strong>25</strong><span>Vélemény</span></div>
+        <div class="stat"><strong>XIV.</strong><span>Kerület, Budapest</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="szolgaltatasok">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Szolgáltatások</span>
+      <h2>Miben segíthetek</h2>
+    </div>
+  </div>
+  <div class="container">
+    <div class="service-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 3l7 7-8.5 8.5a3 3 0 01-2.1.9H7v-3.4a3 3 0 01.9-2.1L16 5"/><path d="M3 21l3.5-1 .5-3.5"/></svg>
+        </div>
+        <h3>Alkalmi smink</h3>
+        <p>Elegáns, hosszan tartó smink különleges alkalmakra és eseményekre, egyéni stílushoz igazítva.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 21s-7-4.35-9.5-8.8C.7 8.4 2.4 5 6 5c2 0 3.5 1.1 4.2 2.4L12 9l1.8-1.6C14.5 6.1 16 5 18 5c3.6 0 5.3 3.4 3.5 7.2C19 16.65 12 21 12 21z"/></svg>
+        </div>
+        <h3>Esküvői smink</h3>
+        <p>Finom, fotó- és élőben is tökéletes esküvői smink, próbasminkkel egyeztetve a nagy napra.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="12" r="9"/><path d="M8.5 10.5h.01M15.5 10.5h.01M8 15c1.2 1 2.6 1.4 4 1.4s2.8-.4 4-1.4"/></svg>
+        </div>
+        <h3>Smink tanácsadás</h3>
+        <p>Személyes konzultáció, amely során közösen megtaláljuk a hozzád legjobban illő sminkstílust.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M8 7l1.6-3h4.8L16 7"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+        </div>
+        <h3>Portré &amp; fotós smink</h3>
+        <p>Kamerabarát, kifejezetten fotózásra és portréfelvételekre optimalizált sminktechnika.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Galéria</span>
+      <h2>Munkáim néhány pillanata</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" data-full="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=1400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=700&auto=format&fit=crop" alt="Smink munka 1" loading="lazy"><span class="g-plus">＋</span>
+      </div>
+      <div class="gallery-item" data-full="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=700&auto=format&fit=crop" alt="Smink termékek" loading="lazy"><span class="g-plus">＋</span>
+      </div>
+      <div class="gallery-item" data-full="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=1400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=700&auto=format&fit=crop" alt="Portré smink" loading="lazy"><span class="g-plus">＋</span>
+      </div>
+      <div class="gallery-item" data-full="https://images.unsplash.com/photo-1596704017254-9b121068fb31?q=80&w=1400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?q=80&w=700&auto=format&fit=crop" alt="Sminkecsetek" loading="lazy"><span class="g-plus">＋</span>
+      </div>
+      <div class="gallery-item" data-full="https://images.unsplash.com/photo-1503236823255-94609f598e71?q=80&w=1400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1503236823255-94609f598e71?q=80&w=700&auto=format&fit=crop" alt="Smink alkalmazás" loading="lazy"><span class="g-plus">＋</span>
+      </div>
+      <div class="gallery-item" data-full="https://images.unsplash.com/photo-1526045478516-99145907023c?q=80&w=1400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?q=80&w=700&auto=format&fit=crop" alt="Rúzsok" loading="lazy"><span class="g-plus">＋</span>
+      </div>
+      <div class="gallery-item" data-full="https://images.unsplash.com/photo-1470259078422-826894b933aa?q=80&w=1400&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1470259078422-826894b933aa?q=80&w=700&auto=format&fit=crop" alt="Beauty flatlay" loading="lazy"><span class="g-plus">＋</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="ertekelesek">
+  <div class="container reveal">
+    <div class="google">
+      <svg width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.9-2.26 5.36-4.78 7.02l7.73 6c4.51-4.18 7.09-10.36 7.09-17.49z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 019.5 24c0-1.59.27-3.13.77-4.59l-7.98-6.19A24.02 24.02 0 000 24c0 3.87.92 7.53 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.9l-7.97 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Google értékelések
+    </div>
+    <div class="rating-number">5.0</div>
+    <div class="stars">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.7 7.4.7-5.6 5 1.6 7.3L12 18l-6.5 3.7 1.6-7.3-5.6-5 7.4-.7z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.7 7.4.7-5.6 5 1.6 7.3L12 18l-6.5 3.7 1.6-7.3-5.6-5 7.4-.7z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.7 7.4.7-5.6 5 1.6 7.3L12 18l-6.5 3.7 1.6-7.3-5.6-5 7.4-.7z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.7 7.4.7-5.6 5 1.6 7.3L12 18l-6.5 3.7 1.6-7.3-5.6-5 7.4-.7z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.7 7.4.7-5.6 5 1.6 7.3L12 18l-6.5 3.7 1.6-7.3-5.6-5 7.4-.7z"/></svg>
+    </div>
+    <div class="rating-sub">Kiváló minősítés</div>
+    <div class="rating-count">25 Google értékelés alapján</div>
+  </div>
+</section>
+
+<section class="contact" id="kapcsolat">
+  <div class="container">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Kapcsolat</span>
+      <h2>Foglaljon időpontot</h2>
+      <div style="margin-top:32px;">
+        <div class="contact-line">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg></span>
+          <div><strong>Cím</strong>1143 Budapest, Szobránc u. 1.</div>
+        </div>
+        <div class="contact-line">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 5c0 8.5 6.5 15 15 15l3-4-6-3-2 2c-2.5-1.2-4.8-3.5-6-6l2-2-3-6z"/></svg></span>
+          <div><strong>Telefon</strong><a href="tel:+36202264727">+36 20 226 4727</a></div>
+        </div>
+      </div>
+      <div class="contact-btns">
+        <a href="tel:+36202264727" class="btn btn-outline-dark">Hívás</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=1143+Budapest,+Szobr%C3%A1nc+u.+1." target="_blank" rel="noopener" class="btn btn-primary">Útvonaltervezés</a>
+      </div>
+    </div>
+    <div class="map-wrap reveal reveal-delay1">
+      <iframe src="https://www.google.com/maps?q=1143+Budapest,+Szobr%C3%A1nc+utca+1&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Fantasticart térkép"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="#top" class="logo">Fantasticart</a>
+    <div class="foot-links">
+      <a href="#rolam">Rólam</a>
+      <a href="#szolgaltatasok">Szolgáltatások</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#kapcsolat">Kapcsolat</a>
+      <a href="tel:+36202264727">+36 20 226 4727</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Fantasticart · 1143 Budapest, Szobránc u. 1.</span>
+      <span>Ez egy bemutató (demó) weboldal.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">&times;</span>
+  <img id="lightboxImg" src="" alt="Nagyított kép">
+</div>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }));
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // graceful image fallback (in case a hotlinked photo goes stale)
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', function () {
+      const cell = this.closest('.gallery-item');
+      if (cell) { cell.style.display = 'none'; return; }
+      this.style.background = 'var(--nude)';
+      this.style.minHeight = '260px';
+    });
+  });
+
+  // lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.getAttribute('data-full');
+      lightbox.classList.add('open');
+    });
+  });
+  const closeLightbox = () => lightbox.classList.remove('open');
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+
+</body>
+</html>
